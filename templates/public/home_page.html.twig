@@ -1,0 +1,116 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Home{% endblock %}
+
+{% block body %}
+
+<!-- Dernier article paru -->
+<section class="articles">
+    <div class="container">
+        <!-- Articles publiés -->
+        <div class="row">
+            <h2>A la une !</h2>
+            {% set routeName = app.user ? 'private_article' : 'public_article' %}
+            <a href="{{ path(routeName, { 'id': une.id }) }}" title="Lire l'article">
+                <div class="card-art">
+                    <div class="cell">
+                        <img src='{{asset("uploads/images/" ~ une.illustration)}}' alt="">
+                    </div>
+                    <div class="content">
+                        <div class="card-row">
+                            <div class="categorie-tag">
+                                {{une.categorie.libelle}}
+                            </div>
+                        </div>
+                        <h3>{{une.titre}}</h3>
+                        <p >{{une.chapeau}}</p>
+                        <div class="stat-row">
+                            <div class="cell">
+                                <img src='{{asset("uploads/images/" ~ une.utilisateur.photo)}}' alt="">
+                            </div>
+                            <div class="light-text">
+                                {{une.utilisateur.pseudo}}
+                            </div>
+                        </div>
+                        <div class="card-row">
+                            <div class="light-text">
+                                {{une.dateModification|date('d/m/Y H:i')}}
+                            </div>
+                        <div class="card-row">
+                            <div class="stat-item">
+                                {{ ux_icon('iconamoon:comment')}}
+                                <!-- Nb commentaires -->
+                                {{ une.getCommentaires()|length }}
+                            </div>
+                            <div class="stat-item">
+                                {{ ux_icon('lucide:heart')}}
+                                <!-- Nb likes -->
+                                {{ une.getLikes()|length }}
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    <div>
+</section>
+<!-- 4 derniers articles parus -->
+<section class="articles">
+    <div class="container">
+        <!-- Articles publiés -->
+        <div class="row">
+            <h2>Dernières parutions</h2>
+            <!-- Boucle for qui parcours les articles publiés -->
+            {% for article in last_articles %}
+                <!-- Pour chaque article publié -->
+                <!-- Afficher une card-mini-art -->
+                <div class="card-mini-art">
+                    <div class="cell">
+                        <img src='{{asset("uploads/images/" ~ article.illustration)}}' alt="">
+                    </div>
+                    <div class="content">
+                        <div class="card-row">
+                            <div class="categorie-tag">
+                                {{article.categorie.libelle}}
+                            </div>
+                            <!--div class="quartenary-button">
+                                Editer
+                            </div-->
+                        </div>
+                        <h3>{{article.titre}}</h3>
+                        <div class="light-text">
+                            {{article.utilisateur.pseudo}}
+                        </div>
+                        <div class="light-text right-text">
+                            {{article.dateModification|date('d/m/Y H:i')}}
+                        </div>
+                        <p class="truncate-3-lines">{{article.chapeau}}</p>
+                        {% set routeName = app.user ? 'private_article' : 'public_article' %}
+                        <a href="{{ path(routeName, { 'id': article.id }) }}" title="Lire l'article">
+                            <p class="right-text">
+                                Lire la suite
+                                {{ ux_icon('lucide:arrow-right')}}
+                            </p>
+                        </a>
+                        <div class="card-row">
+                            <div class="stat-item">
+                                {{ ux_icon('iconamoon:comment')}}
+                                <!-- Nb commentaires -->
+                                {{ article.getCommentaires()|length }}
+                            </div>
+                            <div class="stat-item">
+                                {{ ux_icon('lucide:heart')}}
+                                <!-- Nb likes -->
+                                {{ article.getLikes()|length }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    <div>
+</section>
+
+
+{% endblock %}

@@ -4,14 +4,168 @@
         <meta charset="UTF-8">
         <title>{% block title %}Welcome!{% endblock %}</title>
         <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <link href="{{asset("css/styles.css")}}" rel="stylesheet">
+        <link href="{{asset("css/fonts.css")}}" rel="stylesheet">
         {% block stylesheets %}
         {% endblock %}
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
     </head>
     <body>
-        {% block body %}{% endblock %}
+        <header>
+            <div class="container">
+                <div class="nav">
+                    <div class="navbar">
+                        <a href="{{ path(app.user ? 'private_index' : 'public_index') }}" title="Page d'accueil">Bolonews</a>
+                    </div>
+                    <div class="primary-nav">
+                        <ul class="navbar">
+                            <li>
+                                <a href="{{ path(app.user ? 'private_index' : 'public_index') }}" title="Accueil">
+                                    Home
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ path(app.user ? 'private_articles' : 'public_articles') }}" title="Liste des articles">
+                                    Articles
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" title="Liste des contacts">Contact</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="user-nav">
+                        {% if app.user %}
+                                <ul class="navbar">
+                                    <li>
+                                        <a href="{{path('private_user')}}" title="Espace utilisateur">Mon espace {{ ux_icon('lucide:user')}}</a>
+                                    </li>
+                                    <li>
+                                        <a href="{{path('app_logout')}}" title="Déconnexion">Me deconnecter</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        {% else %}
+                            <div class="user-nav">
+                                <ul class="navbar">
+                                    <li>
+                                        <a href="{{path('app_login')}}" title="Se connecter à son compte utilisateur">Se connecter</a>
+                                    </li>
+                                    <li>
+                                        <a href="{{path('app_register')}}" title="Créer un compte utilisateur">M'inscrire</a>
+                                    </li>
+                                </ul>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main>
+            <div class="container">
+                <div class="row underlined">
+                    <h1>Bolonews</h1>
+                    <p class="subtitle">Les meilleures sauces pour les pâtes et de l’acualité sur le grill</p>
+                </div>
+            </div>
+            {% block body %}{% endblock %}
+        </main>
+        <footer>
+            <div class="container">
+                <div class="row">
+                    <h2>Overcome Ignorance and Fight for Equality</h2>
+                    <div class="cta">
+                        <a href="#" title="Recieve news" class="secondary-button">recieve news</a>
+                        <a href="#" title="Donate" class="primary-button">donate</a>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="secondary-nav">
+                        <div class="column">
+                            <h3>Navigation</h3>
+                            <ul>
+                                <li>
+                                    <a href="#">Home</a>
+                                </li>
+                                <li>
+                                    <a href="#">About us</a>
+                                </li>
+                                <li>
+                                    <a href="#">What we do</a>
+                                </li>
+                                <li>
+                                    <a href="#">To the power of 10</a>
+                                </li>
+                                <li>
+                                    <a href="#">Donate</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="column">
+                            <h3>What we do</h3>
+                            <ul>
+                                <li>
+                                    <a href="#">Encouraging Testing</a>
+                                </li>
+                                <li>
+                                    <a href="#">Strengthening Advocacy</a>
+                                </li>
+                                <li>
+                                    <a href="#">Sharing Information</a>
+                                </li>
+                                <li>
+                                    <a href="#">Building Leadership</a>
+                                </li>
+                                <li>
+                                    <a href="#">Engaging With Global Fund</a>
+                                </li>
+                                <li>
+                                    <a href="#">Shining a Light</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="column">
+                            <h3>Legal</h3>
+                            <ul>
+                                <li>
+                                    <a href="#">General Info</a>
+                                </li>
+                                <li>
+                                    <a href="#">Privacy Policy</a>
+                                </li>
+                                <li>
+                                    <a href="#">Terms of Service</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="column">
+                            <h3>Talk to us</h3>
+                            <ul>
+                                <li>
+                                    <a href="#">support@ercom.com</a>
+                                </li>
+                                <li>
+                                    <a href="#">+66 2399 1145</a>
+                                </li>
+                                <li>
+                                    <a href="#">Contact Us</a>
+                                </li>
+                                <li>
+                                    <a href="#">Facebook</a>
+                                </li>
+                                <li>
+                                    <a href="#">Linkedin</a>
+                                </li>
+                                <li>
+                                    <a href="#">Twitter</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        {% block javascripts %}
+
+        {% endblock %}
     </body>
 </html>

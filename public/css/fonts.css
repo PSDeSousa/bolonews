@@ -1,0 +1,36 @@
+/**
+**************** Polices *******************************************************
+**/
+/********** Merryweather ******************************/
+/** Merryweather Bold**/
+@font-face {
+  font-family: "Merryweather Bold";
+  src: url("fonts/merryweather/Merriweather_24pt_SemiCondensed-Bold.ttf");
+}
+/** Merryweather Medium**/
+@font-face {
+  font-family: "Merryweather Medium";
+  src: url("fonts/merryweather/Merriweather_24pt_SemiCondensed-Medium.ttf");
+} /** Merryweather Regular**/
+@font-face {
+  font-family: "Merryweather Regular";
+  src: url("fonts/merryweather/Merriweather_24pt_SemiCondensed-Regular.ttf");
+}
+
+
+/********** Lato ******************************/
+/** Lato Regular**/
+@font-face {
+  font-family: "Lato Regular";
+  src: url("fonts/lato/Lato-Regular.ttf");
+}
+/** Lato Bold**/
+@font-face {
+  font-family: "Lato Bold";
+  src: url("fonts/lato/Lato-Bold.ttf");
+}
+
+/**
+**************** Typographies *******************************************************
+**/
+

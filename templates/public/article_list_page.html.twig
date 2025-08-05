@@ -1,0 +1,104 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}articles_page{% endblock %}
+
+{% block body %}
+
+<section class="search-bar">
+    <div class="container">
+        <div class="row underlined">
+            <!-- input recherche avec la loupe clicable dans l'input -->
+            {{ form_start(form, {
+                    'attr': {
+                        'id': 'form-search',
+                        'novalidate' : 'novalidate'
+                    }
+                }) }}
+                <div class="input_button">
+                    {{form_widget(form.recherche)}}
+                    <button type="submit" class="terciary-button">
+                        {{ ux_icon('lucide:search')}}
+                    </button>
+                </div>
+                {{form_end(form)}}
+
+        </div>
+        <div class="tag-row">
+            <!-- Boucle for qui parcours les categories -->
+            <!-- Pour chaque categories -->
+            {% for categorie in categories %}
+                <!-- Afficher un tag catégorie -->
+                <a href="#">
+                    <div class="categorie-tag">
+                        {{categorie.libelle}}
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+<section class="articles">
+    <div class="container">
+        <div class="row">
+            <!--div class="cta">
+                <a href="{{path('private_createarticle')}}" title="Création d'un article">
+                    <div class="primary-button">Creer un nouvel article</div>
+                </a>
+            </div-->
+        </div>
+        <!-- Articles publiés -->
+        <div class="row">
+            <h2>Résultat de votre recherche</h2>
+            <!-- Boucle for qui parcours les articles publiés -->
+            {% for article in pub_articles %}
+                <!-- Pour chaque article publié -->
+                <!-- Afficher une card-mini-art -->
+                <div class="card-mini-art">
+                    <div class="cell">
+                        <img src='{{asset("uploads/images/" ~ article.illustration)}}' alt="">
+                    </div>
+                    <div class="content">
+                        <div class="card-row">
+                            <div class="categorie-tag">
+                                {{article.categorie.libelle}}
+                            </div>
+                            <!--div class="quartenary-button">
+                                Editer
+                            </div-->
+                        </div>
+                        <h3>{{article.titre}}</h3>
+                        <div class="light-text">
+                            {{article.utilisateur.pseudo}}
+                        </div>
+                        <div class="light-text right-text">
+                            {{article.dateModification|date('d/m/Y H:i')}}
+                        </div>
+                        <p class="truncate-3-lines">{{article.chapeau}}</p>
+                        {% set routeName = app.user ? 'private_article' : 'public_article' %}
+                        <a href="{{ path(routeName, { 'id': article.id }) }}" title="Liste des articles">
+                            <p class="right-text">
+                                Lire la suite
+                                {{ ux_icon('lucide:arrow-right')}}
+                            </p>
+                        </a>
+                        <div class="card-row">
+                            <div class="stat-item">
+                                {{ ux_icon('iconamoon:comment')}}
+                                <!-- Nb commentaires -->
+                                {{ article.getCommentaires()|length }}
+                            </div>
+                            <div class="stat-item">
+                                {{ ux_icon('lucide:heart')}}
+                                <!-- Nb likes -->
+                                {{ article.getLikes()|length }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    <div>
+</section>
+
+
+{% endblock %}

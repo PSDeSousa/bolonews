@@ -1,0 +1,96 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}article_page{% endblock %}
+
+{% block body %}
+
+
+<section class="article underlined">
+    <div class="container">
+        <!-- Article -->
+        <div class="row">
+        <article>
+            <div class="tag-row">
+            <!-- Afficher un tag catégorie -->
+                <div class="categorie-tag">
+                    {{article.categorie.libelle}}
+                </div>
+            </div>
+            <h2>{{article.titre}}</h2>
+            <div class="thin-text">
+                {{article.dateModification|date('d/m/Y H:i')}}
+            </div>
+            <!-- chapeau -->
+            <div class="heavy-text">
+                {{article.chapeau}}
+            </div>
+            <!-- illustration -->
+            <div class="cell">
+                <img src='{{asset("uploads/images/" ~ article.illustration)}}' alt="">
+            </div>
+            <!-- Texte de l'article -->
+            <p>{{article.contenu}}</p>
+            <div class="article-foot">
+                <div class="stat-row">
+                    <div class="cell">
+                        <img src='{{asset("uploads/images/" ~ article.utilisateur.photo)}}' alt="">
+                    </div>
+                    <p>{{article.utilisateur.pseudo}}</p>
+                </div>
+                <div class="stat-row">
+                    <div class="stat-item">
+                        {{ ux_icon('iconamoon:comment')}}
+                        <!-- Nb commentaires -->
+                        {{ article.getCommentaires()|length }}
+                    </div>
+                    <div class="stat-item">
+                        {{ ux_icon('lucide:heart')}}
+                        <!-- Nb likes -->
+                        {{ article.getLikes()|length }}
+                    </div>
+                </div>
+            </div>
+        </article>
+    <div>
+</section>
+<section class="commentaires">
+    <div class="commentaire-bloc">
+        <h2>Commentaires :</h2>
+        <div class="row">
+            {% for comment in commentaires %}
+                <!-- Pour chaque article publié -->
+                <!-- Afficher une card-mini-art -->
+                <div class="card-comment">
+                    <div class="card-row">
+                        <div class="stat-row">
+                            <div class="cell">
+                                <img src='{{asset("uploads/images/" ~ comment.utilisateur.photo)}}' alt="">
+                            </div>
+                            <p>{{comment.utilisateur.pseudo}}</p>
+                        </div>
+                        <div class="light-text right-text">
+                            Posté le : {{comment.dateCreation|date('d/m/Y H:i')}}
+                        </div>
+                    </div>
+                    <div class="card-row">
+                        <div class="heavy-text">
+                            {{comment.contenu}}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        {% if app.user %}
+            <div class="row">
+            <!-- Formulaire d'ajout de commentaire si utilisateur connecté -->
+                <h2>Ajouter un commentaire</h2>
+                {{ form_start(commentaireForm) }}
+                    {{form_widget(commentaireForm.contenu)}}
+                    <button type="submit" class="btn">Ajouter</button>
+                {{ form_end(commentaireForm) }}
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}
